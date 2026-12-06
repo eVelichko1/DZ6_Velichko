@@ -12,7 +12,7 @@
 
 ## Запуск
 
-Логин и пароль в код не входят. Их нужно передать параметрами:
+Логин и пароль в Java-код не входят. Кнопка Run в IDE читает `src/test/resources/credentials.properties`. Параметры запуска и переменные окружения `LOGIN`, `PASSWORD`, `PASSWORD_CONFIRM` перекрывают файл:
 
 ```bash
 mvn clean test -Dbrowser=chrome -Dlogin=student@example.com -Dpassword=change-me
@@ -20,7 +20,7 @@ mvn clean test -Dbrowser=chrome -Dlogin=student@example.com -Dpassword=change-me
 
 Регистр `-Dbrowser` не важен: `chrome`, `Chrome` и `CHROME` запускают один и тот же браузер. Допустимые значения: `chrome`, `firefox`, `edge`.
 
-Перед отправкой тест сверяет пароль с подтверждением. Подтверждение передаётся как `-DpasswordConfirm` (или `-DconfirmPassword`, `-DpasswordConfirmation`). Если параметр не задан, для сверки берётся значение `-Dpassword`. Разные строки останавливают тест до нажатия Submit.
+Перед отправкой тест сверяет пароль с подтверждением. Подтверждение передаётся как `-DpasswordConfirm` (или `-DconfirmPassword`, `-DpasswordConfirmation`). Если его нет ни в параметрах, ни в файле, для сверки берётся пароль. Разные строки останавливают тест до нажатия Submit.
 
 Сборка без прогона тестов:
 

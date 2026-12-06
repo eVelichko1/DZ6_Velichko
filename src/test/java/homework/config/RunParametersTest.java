@@ -4,7 +4,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @DisplayName("Параметры запуска")
 class RunParametersTest {
@@ -42,38 +41,29 @@ class RunParametersTest {
     }
 
     @Test
-    @DisplayName("без отдельного подтверждения для сверки берётся пароль")
-    void confirmationDefaultsToPassword() {
+    @DisplayName("кнопка Run в IDE читает credentials.properties")
+    void fileSuppliesValuesWhenLaunchParametersAreMissing() {
         String previousLogin = System.getProperty("login");
         String previousPassword = System.getProperty("password");
         String previousConfirm = System.getProperty("passwordConfirm");
         String previousAlias = System.getProperty("confirmPassword");
         String previousLong = System.getProperty("passwordConfirmation");
         try {
-            System.setProperty("login", "student@example.com");
-            System.setProperty("password", "sample-pass");
+            System.clearProperty("login");
+            System.clearProperty("password");
             System.clearProperty("passwordConfirm");
             System.clearProperty("confirmPassword");
             System.clearProperty("passwordConfirmation");
-            assertEquals("sample-pass", RunParameters.fromSystemProperties().passwordConfirmation());
+            RunParameters params = RunParameters.fromSystemProperties();
+            assertEquals("student@example.com", params.login());
+            assertEquals("Secret123", params.password());
+            assertEquals("Secret123", params.passwordConfirmation());
         } finally {
             restore("login", previousLogin);
             restore("password", previousPassword);
             restore("passwordConfirm", previousConfirm);
             restore("confirmPassword", previousAlias);
             restore("passwordConfirmation", previousLong);
-        }
-    }
-
-    @Test
-    @DisplayName("без логина чтение параметров останавливается")
-    void missingLoginFails() {
-        String previousLogin = System.getProperty("login");
-        try {
-            System.clearProperty("login");
-            assertThrows(IllegalStateException.class, RunParameters::fromSystemProperties);
-        } finally {
-            restore("login", previousLogin);
         }
     }
 
