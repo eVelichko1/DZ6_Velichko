@@ -26,9 +26,6 @@ public final class WebDriverFactory {
 
     private static final Logger log = LoggerFactory.getLogger(WebDriverFactory.class);
 
-    private WebDriverFactory() {
-    }
-
     public static WebDriver create(String webDriverName) {
         return create(webDriverName, null);
     }

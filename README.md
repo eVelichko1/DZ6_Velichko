@@ -5,7 +5,7 @@
 
 ## Запуск
 
-Логин и пароль в Java-код не входят. Кнопка Run в IDE читает `src/test/resources/credentials.properties`. Параметры запуска и переменные окружения `LOGIN`, `PASSWORD`, `PASSWORD_CONFIRM` перекрывают файл:
+Логин и пароль передаются только параметрами запуска:
 
 ```bash
 mvn clean test -Dbrowser=chrome -Dlogin=student@example.com -Dpassword=change-me
@@ -13,7 +13,13 @@ mvn clean test -Dbrowser=chrome -Dlogin=student@example.com -Dpassword=change-me
 
 Регистр `-Dbrowser` не важен: `chrome`, `Chrome` и `CHROME` запускают один и тот же браузер. Допустимые значения: `chrome`, `firefox`, `edge`.
 
-Перед отправкой тест сверяет пароль с подтверждением. Подтверждение передаётся как `-DpasswordConfirm` (или `-DconfirmPassword`, `-DpasswordConfirmation`). Если его нет ни в параметрах, ни в файле, для сверки берётся пароль. Разные строки останавливают тест до нажатия Submit.
+Хост стенда по умолчанию `https://the-internet.herokuapp.com`. Страница хранит только путь `/large_form`. Другой стенд задаётся так:
+
+```bash
+mvn clean test -Dbrowser=chrome -Dbase.url=https://другой-стенд -Dlogin=student@example.com -Dpassword=change-me
+```
+
+Перед отправкой тест сверяет пароль с подтверждением. Подтверждение передаётся как `-DpasswordConfirm` (или `-DconfirmPassword`, `-DpasswordConfirmation`). Если параметр не задан, для сверки берётся значение `-Dpassword`. Разные строки останавливают тест до нажатия Submit.
 
 Сборка без прогона тестов:
 
@@ -25,7 +31,7 @@ Headless-режим включается параметром `-Dheadless=true`.
 
 ## Что делает тест
 
-1. Читает логин, пароль и подтверждение из параметров запуска.
+1. Читает логин, пароль и подтверждение из параметров запуска `-Dlogin`, `-Dpassword`, `-DpasswordConfirm`.
 2. Проверяет, что пароль совпадает с подтверждением.
 3. Открывает большую форму и заполняет все поля. Логин уходит в поле email.
 4. Нажимает Submit.

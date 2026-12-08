@@ -10,8 +10,22 @@ import java.time.Duration;
 
 public abstract class BasePage {
 
+    public static final String DEFAULT_HOST = "https://the-internet.herokuapp.com";
+    private static final String HOST_PROPERTY = "base.url";
+
     protected final WebDriver driver;
     protected final WebDriverWait wait;
+
+    /**
+     * Хост стенда один на все страницы. Другой стенд задаётся при запуске: {@code -Dbase.url=https://host}.
+     */
+    public static String host() {
+        String configured = System.getProperty(HOST_PROPERTY, DEFAULT_HOST).trim();
+        if (configured.endsWith("/")) {
+            return configured.substring(0, configured.length() - 1);
+        }
+        return configured;
+    }
 
     protected BasePage(WebDriver driver) {
         this.driver = driver;

@@ -11,9 +11,6 @@ public final class PasswordConfirmation {
 
     private static final Logger log = LoggerFactory.getLogger(PasswordConfirmation.class);
 
-    private PasswordConfirmation() {
-    }
-
     public static void requireMatch(String password, String confirmation) {
         log.info("Проверка совпадения пароля и подтверждения");
         if (password == null || password.isBlank() || confirmation == null || confirmation.isBlank()) {

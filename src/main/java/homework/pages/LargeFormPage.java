@@ -13,11 +13,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Page Object большой формы https://the-internet.herokuapp.com/large_form.
+ * Page Object большой формы. Хранится только путь, хост берётся из {@link BasePage#host()}.
  */
 public class LargeFormPage extends BasePage {
 
-    public static final String URL = "https://the-internet.herokuapp.com/large_form";
+    static final String PATH = "/large_form";
 
     private static final Logger log = LoggerFactory.getLogger(LargeFormPage.class);
 
@@ -72,8 +72,9 @@ public class LargeFormPage extends BasePage {
     }
 
     public LargeFormPage open() {
-        log.info("Открытие формы: {}", URL);
-        driver.get(URL);
+        String url = host() + PATH;
+        log.info("Открытие формы: {}", url);
+        driver.get(url);
         wait.until(ExpectedConditions.visibilityOf(firstName));
         log.info("Форма открыта");
         return this;
